@@ -17,7 +17,9 @@ import threading
 from app.constants import TaskStatus, GRAPH_INFO_PATH
 import json
 
+from flask_cors import CORS
 app = Flask(__name__)
+CORS(app, resources={r"/*": {"origins": "*"}}, supports_credentials=True)
 socketio = SocketIO(app, cors_allowed_origins='*',
                     async_mode='threading', logger=True, engineio_logger=True)
 

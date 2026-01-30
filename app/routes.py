@@ -245,7 +245,7 @@ def get_by_id(id):
 
         if status in [TaskStatus.PENDING.value, TaskStatus.COMPLETE.value]:
             if status == TaskStatus.COMPLETE.value:
-                if os.path.exists(file_path):
+                if file_path and os.path.exists(file_path):
                     # open the file and read the graph
                     with open(file_path, "r") as file:
                         graph = json.load(file)

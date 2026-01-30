@@ -310,7 +310,7 @@ class MORK:
 
     def __init__(self, base_url: Optional[str] = os.environ.get("MORK_URL"), namespace = "{}", finalization = (), parent=None, history=None):
         if base_url is None:
-            base_url = "http://127.0.0.1:8000"
+            raise EnvironmentError("MORK_URL environment variable is not set")
         if isinstance(base_url, str):
             base_url = base_url.strip()
 
@@ -525,8 +525,10 @@ class ManagedMORK(MORK):
         """
         try:
             return cls(base_url=url, *args)
-        except (ConnectionError, RequestException) as e:
+        except (ConnectionError, RequestException, RuntimeError) as e:
             print("starting... upon trying to connect: ", e)
+            if binary_path is None:
+                raise e
             return cls.start(binary_path, *args)
 
     @classmethod
